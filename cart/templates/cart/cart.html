@@ -1,0 +1,17 @@
+<h2>Your Cart</h2>
+
+{% for item in items %}
+<p>
+    {{ item.name }} × {{ item.quantity }} — ₹{{ item.total_price }}
+</p>
+{% empty %}
+<p>Your cart is empty.</p>
+{% endfor %}
+
+<hr>
+
+<h3>Total: ₹{{ total }}</h3>
+
+{% if items %}
+<a href="{% url 'place_order' %}">Place Order</a>
+{% endif %}
